@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Alankaram – Premium handcrafted jewelry. Discover exquisite necklaces and earrings crafted for the modern woman who values elegance and artistry." />
+  <meta name="keywords" content="Alankaram, jewelry, necklaces, earrings, gold jewelry, premium jewelry, handcrafted jewelry" />
+  <title>Alankaram – Elegance in Every Detail</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* Home-specific styles */
+    .featured-products { background: var(--cream); }
+    .story-section {
+      background: linear-gradient(135deg, var(--text-dark) 0%, #3D2F1A 100%);
+      padding: 100px 0; overflow: hidden; position: relative;
+    }
+    .story-section::before {
+      content: 'Alankaram';
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(5rem, 15vw, 14rem); font-weight: 600;
+      opacity: 0.04; color: var(--gold);
+      white-space: nowrap; pointer-events: none;
+    }
+    .story-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .story-text { position: relative; z-index: 1; }
+    .story-text h2 { color: var(--white); font-size: clamp(2.2rem, 4vw, 3.2rem); margin-bottom: 24px; font-weight: 300; }
+    .story-text p { color: rgba(240,234,224,0.75); font-size: 1rem; line-height: 2; margin-bottom: 32px; }
+    .story-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 40px; }
+    .stat-box { text-align: center; border: 1px solid rgba(201,168,76,0.2); padding: 24px; border-radius: var(--radius-sm); }
+    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 300; color: var(--gold); }
+    .stat-label { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(240,234,224,0.5); margin-top: 4px; }
+    .story-image { position: relative; z-index: 1; }
+    .story-image img { border-radius: var(--radius-lg); box-shadow: 0 24px 60px rgba(0,0,0,0.4); }
+    .story-image-badge {
+      position: absolute; top: -20px; right: -20px;
+      width: 100px; height: 100px; border-radius: 50%;
+      background: var(--gold);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: var(--white); font-size: 0.6rem; letter-spacing: 0.1em;
+      text-transform: uppercase; box-shadow: 0 8px 24px rgba(201,168,76,0.5);
+    }
+    .story-image-badge strong { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; }
+
+    .promise-section { background: var(--cream-dark); padding: 80px 0; }
+    .promise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .promise-item { text-align: center; padding: 40px 24px; background: var(--white); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); transition: var(--transition); }
+    .promise-item:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .promise-icon { font-size: 2rem; color: var(--gold); margin-bottom: 20px; }
+    .promise-item h4 { font-size: 1.1rem; margin-bottom: 10px; }
+    .promise-item p { font-size: 0.88rem; }
+
+    @media (max-width: 900px) {
+      .story-inner { grid-template-columns: 1fr; }
+      .story-image { display: none; }
+      .promise-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .promise-grid { grid-template-columns: 1fr; }
+      .story-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── Navigation ─────────────────────────────────────────────── -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Alanka<span>ram</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="products.html">Collections</a></li>
+      <li><a href="products.html?cat=necklaces">Necklaces</a></li>
+      <li><a href="products.html?cat=earrings">Earrings</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="products.html" class="nav-icon-btn" title="Search"><i class="fa-solid fa-magnifying-glass"></i></a>
+      <a href="cart.html" class="nav-icon-btn" title="Cart" id="cart-btn">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="cart-count hidden" id="cart-count">0</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile nav -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="index.html">Home</a>
+  <a href="products.html">Collections</a>
+  <a href="products.html?cat=necklaces">Necklaces</a>
+  <a href="products.html?cat=earrings">Earrings</a>
+  <a href="cart.html">Cart</a>
+</div>
+
+<!-- ─── Hero ────────────────────────────────────────────────────── -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Since 2018 · Handcrafted Luxury</span>
+    <h1>Alanka<em>ram</em></h1>
+    <p class="hero-tagline">Elegance in Every Detail</p>
+    <div class="hero-actions">
+      <a href="products.html" class="btn btn-primary">Explore Collection <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="products.html?cat=necklaces" class="btn btn-outline">Shop Necklaces</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ─── Strip ────────────────────────────────────────────────────── -->
+<div class="featured-strip">
+  <div class="strip-inner">
+    <span class="strip-item">Free shipping on orders above ₹2999</span>
+    <span class="strip-item">Handcrafted with care</span>
+    <span class="strip-item">100% authentic gold plating</span>
+    <span class="strip-item">Easy returns · 7 days</span>
+    <span class="strip-item">Free shipping on orders above ₹2999</span>
+    <span class="strip-item">Handcrafted with care</span>
+    <span class="strip-item">100% authentic gold plating</span>
+    <span class="strip-item">Easy returns · 7 days</span>
+  </div>
+</div>
+
+<!-- ─── Categories ───────────────────────────────────────────────── -->
+<section class="categories section-pad">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Shop By Category</span>
+      <h2>Our Collections</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="category-grid reveal">
+      <a href="products.html?cat=necklaces" class="category-card">
+        <img src="images/necklace_1.png" alt="Necklaces Collection" />
+        <div class="category-overlay">
+          <h3>Necklaces</h3>
+          <span class="cat-count">Timeless Pieces</span>
+          <span class="category-link">Shop Now <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </a>
+      <a href="products.html?cat=earrings" class="category-card">
+        <img src="images/earring_1.png" alt="Earrings Collection" />
+        <div class="category-overlay">
+          <h3>Earrings</h3>
+          <span class="cat-count">Statement Pieces</span>
+          <span class="category-link">Shop Now <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Featured Products ────────────────────────────────────────── -->
+<section class="featured-products section-pad" style="background: var(--cream-dark);">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Handpicked for You</span>
+      <h2>Featured Pieces</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="product-grid" id="featured-grid">
+      <div class="spinner"></div>
+    </div>
+    <div class="text-center" style="margin-top: 48px;">
+      <a href="products.html" class="btn btn-outline reveal">View All Collections <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Story ────────────────────────────────────────────────────── -->
+<section class="story-section">
+  <div class="container">
+    <div class="story-inner">
+      <div class="story-text reveal">
+        <span class="eyebrow" style="color: var(--gold);">Our Story</span>
+        <h2>Crafted with Passion, <em style="font-style: italic;">Worn with Pride</em></h2>
+        <p>At Alankaram, we believe every woman deserves jewelry that tells her story. Our artisans blend centuries-old craft techniques with contemporary design to create pieces that are as unique as the women who wear them.</p>
+        <p>Each piece is thoughtfully designed and handcrafted to celebrate the beauty of fine jewelry — bringing a touch of royalty to your everyday life.</p>
+        <a href="products.html" class="btn btn-primary">Discover Our Story</a>
+        <div class="story-stats">
+          <div class="stat-box">
+            <div class="stat-num">500+</div>
+            <div class="stat-label">Pieces Crafted</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">2K+</div>
+            <div class="stat-label">Happy Customers</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">6+</div>
+            <div class="stat-label">Years of Craft</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Authentic Gold</div>
+          </div>
+        </div>
+      </div>
+      <div class="story-image reveal">
+        <img src="images/necklace_2.png" alt="Alankaram Jewelry Craftsmanship" />
+        <div class="story-image-badge">
+          <strong>★ 4.9</strong>
+          Rated
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Promise ──────────────────────────────────────────────────── -->
+<section class="promise-section">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Why Choose Us</span>
+      <h2>The Alankaram Promise</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="promise-grid">
+      <div class="promise-item reveal">
+        <div class="promise-icon"><i class="fa-solid fa-gem"></i></div>
+        <h4>Authentic Quality</h4>
+        <p>Every piece features high-quality gold plating and carefully sourced gemstones, guaranteed for lasting beauty.</p>
+      </div>
+      <div class="promise-item reveal">
+        <div class="promise-icon"><i class="fa-solid fa-truck"></i></div>
+        <h4>Fast & Free Delivery</h4>
+        <p>Complimentary shipping on orders above ₹2,999. We deliver carefully packaged to your doorstep within 5-7 days.</p>
+      </div>
+      <div class="promise-item reveal">
+        <div class="promise-icon"><i class="fa-solid fa-rotate-left"></i></div>
+        <h4>Easy Returns</h4>
+        <p>Not satisfied? Return within 7 days for a full refund or exchange. Your happiness is our priority.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Footer ────────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">Alanka<span>ram</span></div>
+        <p>Premium handcrafted jewelry for the modern woman. Elegance rooted in tradition, designed for today.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Shop</h5>
+        <a href="products.html">All Collections</a>
+        <a href="products.html?cat=necklaces">Necklaces</a>
+        <a href="products.html?cat=earrings">Earrings</a>
+        <a href="cart.html">Cart</a>
+      </div>
+      <div class="footer-col">
+        <h5>Support</h5>
+        <a href="#">Size Guide</a>
+        <a href="#">Care Instructions</a>
+        <a href="#">Returns</a>
+        <a href="#">Track Order</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact Us</h5>
+        <a href="https://wa.me/917676289419" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp Us</a>
+        <a href="mailto:hello@alankaram.in"><i class="fa-solid fa-envelope"></i> hello@alankaram.in</a>
+        <a href="#"><i class="fa-brands fa-instagram"></i> @alankaram.in</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Alankaram. All rights reserved.</span>
+      <span>Made with ♥ for jewelry lovers</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <i class="fa-solid fa-circle-check toast-icon"></i>
+  <span id="toast-msg">Added to cart!</span>
+</div>
+
+<script type="module">
+  import { DEMO_PRODUCTS } from './js/firebase-config.js';
+
+  // ─── Nav scroll effect ──────────────────
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // ─── Mobile nav ─────────────────────────
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobile-nav');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileNav.classList.toggle('open');
+  });
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileNav.classList.remove('open');
+  }));
+
+  // ─── Scroll reveal ───────────────────────
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // ─── Cart count ──────────────────────────
+  function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('alankaram_cart') || '[]');
+    const total = cart.reduce((s, i) => s + i.qty, 0);
+    const badge = document.getElementById('cart-count');
+    badge.textContent = total;
+    badge.classList.toggle('hidden', total === 0);
+  }
+  updateCartCount();
+
+  // ─── Load products ───────────────────────
+  function getProducts() {
+    const raw = localStorage.getItem('alankaram_products');
+    if (raw) return JSON.parse(raw);
+    localStorage.setItem('alankaram_products', JSON.stringify(DEMO_PRODUCTS));
+    return DEMO_PRODUCTS;
+  }
+
+  function addToCart(product) {
+    const cart = JSON.parse(localStorage.getItem('alankaram_cart') || '[]');
+    const existing = cart.find(i => i.id === product.id);
+    if (existing) { existing.qty++; } else { cart.push({ ...product, qty: 1 }); }
+    localStorage.setItem('alankaram_cart', JSON.stringify(cart));
+    updateCartCount();
+    showToast(`${product.name} added to cart!`);
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+
+  function renderFeatured() {
+    const grid = document.getElementById('featured-grid');
+    const products = getProducts().filter(p => p.featured);
+    grid.innerHTML = '';
+    products.forEach(p => {
+      const price = typeof p.price === 'number' ? p.price : Number(p.price) || 0;
+      const card = document.createElement('div');
+      card.className = 'product-card reveal';
+      card.innerHTML = `
+        <div class="product-img-wrap">
+          <img src="${p.image}" alt="${p.name}" loading="lazy" />
+          <span class="product-badge">Featured</span>
+          <div class="product-actions-overlay">
+            <button class="overlay-btn add-cart-btn">Add to Cart</button>
+            <button class="overlay-btn view-btn">View Details</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">${p.category}</div>
+          <h3 class="product-name">${p.name}</h3>
+          <div class="product-price"><span class="currency">₹</span>${price.toLocaleString('en-IN')}</div>
+        </div>
+      `;
+      card.querySelector('.add-cart-btn').addEventListener('click', (e) => { e.stopPropagation(); addToCart(p); });
+      card.querySelector('.view-btn').addEventListener('click', () => {
+        window.location.href = `product-detail.html?id=${p.id}`;
+      });
+      card.addEventListener('click', () => window.location.href = `product-detail.html?id=${p.id}`);
+      grid.appendChild(card);
+      revealObserver.observe(card);
+    });
+  }
+
+  renderFeatured();
+</script>
+</body>
+</html>

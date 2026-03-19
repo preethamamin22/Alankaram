@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Your Alankaram shopping cart. Review your selected jewelry pieces and proceed to checkout." />
+  <title>Cart & Checkout – Alankaram</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<nav id="navbar" class="scrolled">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Alanka<span>ram</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Collections</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="cart.html" class="nav-icon-btn">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="cart-count hidden" id="cart-count">0</span>
+      </a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobile-nav">
+  <a href="index.html">Home</a>
+  <a href="products.html">Collections</a>
+  <a href="cart.html">Cart</a>
+</div>
+
+<main class="cart-page">
+  <div class="container">
+    <div style="padding: 40px 0 20px;">
+      <h1 style="font-size: clamp(2rem,4vw,3rem); font-weight:300;">Your Cart</h1>
+    </div>
+
+    <!-- Empty cart state -->
+    <div class="empty-cart" id="empty-cart" style="display:none;">
+      <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+      <h3>Your cart is empty</h3>
+      <p>Discover our beautiful collections and add something special.</p>
+      <a href="products.html" class="btn btn-primary" style="margin-top: 24px;">Explore Collections</a>
+    </div>
+
+    <div class="cart-layout" id="cart-layout">
+      <!-- Cart items -->
+      <div class="cart-items-section">
+        <h2 style="font-size:1.4rem; font-weight:400; margin-bottom:24px; color:var(--text-light);">Items (<span id="item-count">0</span>)</h2>
+        <div id="cart-items-list"></div>
+
+        <!-- Checkout form -->
+        <div class="checkout-section" id="checkout-form-section">
+          <div style="border-top: 1px solid var(--beige); padding-top: 40px; margin-top: 16px;">
+            <h3 style="font-weight:400; margin-bottom: 24px;">Delivery Details</h3>
+            <form id="checkout-form">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="c-name">Full Name *</label>
+                  <input type="text" id="c-name" placeholder="Kavya Sharma" required />
+                </div>
+                <div class="form-field">
+                  <label for="c-phone">Phone Number *</label>
+                  <input type="tel" id="c-phone" placeholder="+91 98765 43210" required />
+                </div>
+                <div class="form-field full">
+                  <label for="c-address">Delivery Address *</label>
+                  <textarea id="c-address" placeholder="House/Flat No., Street, Area, City, State, PIN" required></textarea>
+                </div>
+                <div class="form-field">
+                  <label for="c-city">City *</label>
+                  <input type="text" id="c-city" placeholder="Bangalore" required />
+                </div>
+                <div class="form-field">
+                  <label for="c-pin">PIN Code *</label>
+                  <input type="text" id="c-pin" placeholder="560001" pattern="[0-9]{6}" required />
+                </div>
+                <div class="form-field full">
+                  <label for="c-notes">Order Notes (Optional)</label>
+                  <textarea id="c-notes" placeholder="Any special requests or gift message…" style="min-height: 60px;"></textarea>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order summary -->
+      <div class="cart-summary">
+        <h3>Order Summary</h3>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="subtotal">₹0</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span id="shipping-label">Free</span>
+        </div>
+        <div class="summary-row">
+          <span>GST (3%)</span>
+          <span id="gst-label">₹0</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total</span>
+          <span id="total-price">₹0</span>
+        </div>
+        <div style="height: 20px;"></div>
+        <button class="btn btn-primary btn-full" id="place-order-btn">
+          <i class="fa-solid fa-lock" style="font-size:0.85rem"></i> Place Order
+        </button>
+        <a href="https://wa.me/917676289419" target="_blank" class="whatsapp-btn" style="margin-top: 12px; text-decoration:none; justify-content: center;">
+          <i class="fa-brands fa-whatsapp" style="font-size:1.1rem"></i> Order via WhatsApp
+        </a>
+        <div style="margin-top: 20px; padding: 14px; background: var(--cream); border-radius: var(--radius-sm);">
+          <div style="display:flex; align-items:center; gap:8px; font-size:0.78rem; color:var(--text-light);">
+            <i class="fa-solid fa-shield-halved" style="color:var(--gold)"></i>
+            Secure order · Easy returns · Fast shipping
+          </div>
+        </div>
+        <div style="margin-top:16px; text-align:center;">
+          <a href="products.html" style="font-size:0.78rem; color:var(--text-light); text-decoration:underline;">Continue Shopping</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom" style="border-top: none; padding-top: 20px;">
+      <span>© 2026 Alankaram. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">
+  <i class="fa-solid fa-circle-check toast-icon"></i>
+  <span id="toast-msg">Item removed.</span>
+</div>
+
+<script type="module">
+  // Nav
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobile-nav');
+  hamburger.addEventListener('click', () => { hamburger.classList.toggle('open'); mobileNav.classList.toggle('open'); });
+
+  const SHIPPING_THRESHOLD = 2999;
+  const SHIPPING_COST = 99;
+  const GST_RATE = 0.03;
+
+  function getCart() { return JSON.parse(localStorage.getItem('alankaram_cart') || '[]'); }
+  function saveCart(cart) { localStorage.setItem('alankaram_cart', JSON.stringify(cart)); }
+
+  function updateCartCount() {
+    const cart = getCart();
+    const total = cart.reduce((s, i) => s + i.qty, 0);
+    const badge = document.getElementById('cart-count');
+    badge.textContent = total;
+    badge.classList.toggle('hidden', total === 0);
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+
+  function calcTotals(cart) {
+    const subtotal = cart.reduce((s, i) => s + (Number(i.price) * i.qty), 0);
+    const shipping = subtotal >= SHIPPING_THRESHOLD ? 0 : SHIPPING_COST;
+    const gst = Math.round(subtotal * GST_RATE);
+    return { subtotal, shipping, gst, total: subtotal + shipping + gst };
+  }
+
+  function updateSummary() {
+    const cart = getCart();
+    const { subtotal, shipping, gst, total } = calcTotals(cart);
+    document.getElementById('subtotal').textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+    document.getElementById('shipping-label').textContent = shipping === 0 ? 'Free' : `₹${shipping}`;
+    document.getElementById('gst-label').textContent = `₹${gst.toLocaleString('en-IN')}`;
+    document.getElementById('total-price').textContent = `₹${total.toLocaleString('en-IN')}`;
+    document.getElementById('item-count').textContent = cart.reduce((s, i) => s + i.qty, 0);
+  }
+
+  function renderCart() {
+    const cart = getCart();
+    const listEl = document.getElementById('cart-items-list');
+    const emptyEl = document.getElementById('empty-cart');
+    const layoutEl = document.getElementById('cart-layout');
+
+    if (cart.length === 0) {
+      emptyEl.style.display = 'block';
+      layoutEl.style.display = 'none';
+      return;
+    }
+    emptyEl.style.display = 'none';
+    layoutEl.style.display = 'grid';
+    listEl.innerHTML = '';
+
+    cart.forEach(item => {
+      const price = Number(item.price) || 0;
+      const el = document.createElement('div');
+      el.className = 'cart-item';
+      el.dataset.id = item.id;
+      el.innerHTML = `
+        <div class="cart-item-img">
+          <img src="${item.image}" alt="${item.name}" />
+        </div>
+        <div>
+          <div class="cart-item-category">${item.category}</div>
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-controls">
+            <div class="qty-control" style="border-color: var(--beige);">
+              <button class="qty-btn qty-minus" style="width:32px; height:32px; font-size:0.6rem;"><i class="fa-solid fa-minus"></i></button>
+              <div class="qty-value" style="width:36px; height:32px; font-size:0.85rem;">${item.qty}</div>
+              <button class="qty-btn qty-plus" style="width:32px; height:32px; font-size:0.6rem;"><i class="fa-solid fa-plus"></i></button>
+            </div>
+            <button class="remove-btn"><i class="fa-solid fa-trash" style="font-size:0.7rem; margin-right:4px;"></i>Remove</button>
+          </div>
+        </div>
+        <div class="cart-item-price">₹${(price * item.qty).toLocaleString('en-IN')}</div>
+      `;
+
+      el.querySelector('.qty-minus').addEventListener('click', () => {
+        const c = getCart();
+        const idx = c.findIndex(i => i.id === item.id);
+        if (c[idx].qty > 1) { c[idx].qty--; } else { c.splice(idx, 1); }
+        saveCart(c); updateCartCount(); renderCart(); updateSummary();
+      });
+      el.querySelector('.qty-plus').addEventListener('click', () => {
+        const c = getCart();
+        const idx = c.findIndex(i => i.id === item.id);
+        c[idx].qty++;
+        saveCart(c); updateCartCount(); renderCart(); updateSummary();
+      });
+      el.querySelector('.remove-btn').addEventListener('click', () => {
+        const c = getCart().filter(i => i.id !== item.id);
+        saveCart(c); updateCartCount(); renderCart(); updateSummary();
+        showToast(`${item.name} removed.`);
+      });
+
+      listEl.appendChild(el);
+    });
+
+    updateSummary();
+  }
+
+  renderCart();
+  updateCartCount();
+
+  // Place order
+  document.getElementById('place-order-btn').addEventListener('click', () => {
+    const cart = getCart();
+    if (cart.length === 0) return;
+
+    const name = document.getElementById('c-name').value.trim();
+    const phone = document.getElementById('c-phone').value.trim();
+    const address = document.getElementById('c-address').value.trim();
+    const city = document.getElementById('c-city').value.trim();
+    const pin = document.getElementById('c-pin').value.trim();
+
+    if (!name || !phone || !address || !city || !pin) {
+      showToast('Please fill in all required delivery details.');
+      document.getElementById('checkout-form').scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    if (!/^[0-9]{6}$/.test(pin)) {
+      showToast('Please enter a valid 6-digit PIN code.');
+      return;
+    }
+
+    const { total } = calcTotals(cart);
+
+    // Save order
+    const orderId = 'ALK' + Date.now().toString(36).toUpperCase();
+    const order = {
+      id: orderId,
+      customer: { name, phone, address: `${address}, ${city} - ${pin}` },
+      items: cart,
+      total,
+      notes: document.getElementById('c-notes').value.trim(),
+      status: 'Pending',
+      createdAt: new Date().toISOString()
+    };
+    const orders = JSON.parse(localStorage.getItem('alankaram_orders') || '[]');
+    orders.unshift(order);
+    localStorage.setItem('alankaram_orders', JSON.stringify(orders));
+    localStorage.removeItem('alankaram_cart');
+
+    window.location.href = `order-confirmation.html?id=${orderId}`;
+  });
+</script>
+</body>
+</html>

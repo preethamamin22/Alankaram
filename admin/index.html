@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Login – Alankaram</title>
+  <link rel="stylesheet" href="../css/admin.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-logo">
+      Alanka<span>ram</span>
+      <small>Admin Panel</small>
+    </div>
+
+    <form id="login-form" autocomplete="off">
+      <div class="login-field">
+        <label for="admin-email">Email Address</label>
+        <input type="email" id="admin-email" placeholder="admin@alankaram.in" required autocomplete="username" />
+      </div>
+      <div class="login-field">
+        <label for="admin-pass">Password</label>
+        <input type="password" id="admin-pass" placeholder="••••••••" required autocomplete="current-password" />
+      </div>
+      <button type="submit" class="login-btn">
+        <i class="fa-solid fa-lock" style="margin-right:8px;"></i> Sign In to Dashboard
+      </button>
+      <p class="login-error" id="login-error">Invalid credentials. Please try again.</p>
+    </form>
+
+    <p style="margin-top: 28px; text-align: center; font-size: 0.78rem; color: var(--text-light);">
+      Default credentials: <strong>admin@alankaram.in</strong> / <strong>alankaram@123</strong>
+    </p>
+
+    <p style="margin-top: 16px; text-align: center; font-size: 0.72rem; color: var(--text-light); opacity: 0.5;">
+      ↵ Press Enter or click Sign In
+    </p>
+  </div>
+</div>
+
+<script type="module">
+  import { auth, signInWithEmailAndPassword } from '../js/firebase-config.js';
+
+  // Demo credentials for local use (when Firebase is not configured)
+  const DEMO_EMAIL = 'admin@alankaram.in';
+  const DEMO_PASS = 'alankaram@123';
+
+  // Check if already logged in
+  const adminSession = sessionStorage.getItem('alankaram_admin');
+  if (adminSession) window.location.href = 'dashboard.html';
+
+  document.getElementById('login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('admin-email').value.trim();
+    const pass = document.getElementById('admin-pass').value;
+    const errEl = document.getElementById('login-error');
+    errEl.style.display = 'none';
+
+    // Try Firebase auth first
+    try {
+      await signInWithEmailAndPassword(auth, email, pass);
+      sessionStorage.setItem('alankaram_admin', email);
+      window.location.href = 'dashboard.html';
+      return;
+    } catch (err) {
+      // Fall through to demo auth
+    }
+
+    // Demo auth fallback
+    if (email === DEMO_EMAIL && pass === DEMO_PASS) {
+      sessionStorage.setItem('alankaram_admin', email);
+      window.location.href = 'dashboard.html';
+    } else {
+      errEl.style.display = 'block';
+      document.getElementById('admin-pass').value = '';
+      document.getElementById('admin-pass').focus();
+    }
+  });
+</script>
+</body>
+</html>

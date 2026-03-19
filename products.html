@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse Alankaram's full collection of handcrafted necklaces and earrings. Filter by category and find your perfect piece." />
+  <title>Collections – Alankaram Jewelry</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ─── Navigation ─────────────────────────────────────────────── -->
+<nav id="navbar" class="scrolled">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Alanka<span>ram</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html" class="active">Collections</a></li>
+      <li><a href="products.html?cat=necklaces">Necklaces</a></li>
+      <li><a href="products.html?cat=earrings">Earrings</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="cart.html" class="nav-icon-btn" title="Cart">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="cart-count hidden" id="cart-count">0</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobile-nav">
+  <a href="index.html">Home</a>
+  <a href="products.html">Collections</a>
+  <a href="products.html?cat=necklaces">Necklaces</a>
+  <a href="products.html?cat=earrings">Earrings</a>
+  <a href="cart.html">Cart</a>
+</div>
+
+<!-- ─── Products Page ───────────────────────────────────────────── -->
+<main class="products-page">
+  <div class="container">
+    <div class="products-header section-heading">
+      <span class="eyebrow">Alankaram Collections</span>
+      <h1>All Jewellery</h1>
+      <div class="divider"></div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-wrapper">
+      <input type="text" id="search-input" placeholder="Search jewelry…" />
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all" id="filter-all">All</button>
+      <button class="filter-btn" data-filter="necklaces" id="filter-necklaces">Necklaces</button>
+      <button class="filter-btn" data-filter="earrings" id="filter-earrings">Earrings</button>
+    </div>
+
+    <!-- Product grid -->
+    <div class="product-grid" id="product-grid">
+      <div style="grid-column: 1/-1; text-align:center; padding: 60px 0;">
+        <div class="spinner"></div>
+      </div>
+    </div>
+
+    <div id="no-results" style="display:none; text-align:center; padding: 80px 20px;">
+      <p style="font-size:1.1rem; color: var(--text-light);">No products found. Try a different search.</p>
+    </div>
+
+    <div style="height: 80px;"></div>
+  </div>
+</main>
+
+<!-- ─── Footer ────────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">Alanka<span>ram</span></div>
+        <p>Premium handcrafted jewelry for the modern woman.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Shop</h5>
+        <a href="products.html">All Collections</a>
+        <a href="products.html?cat=necklaces">Necklaces</a>
+        <a href="products.html?cat=earrings">Earrings</a>
+      </div>
+      <div class="footer-col">
+        <h5>Support</h5>
+        <a href="#">Care Instructions</a>
+        <a href="#">Returns</a>
+        <a href="#">Track Order</a>
+      </div>
+      <div class="footer-col">
+        <h5>Connect</h5>
+        <a href="https://wa.me/917676289419" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        <a href="mailto:hello@alankaram.in"><i class="fa-solid fa-envelope"></i> Email Us</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Alankaram. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">
+  <i class="fa-solid fa-circle-check toast-icon"></i>
+  <span id="toast-msg">Added to cart!</span>
+</div>
+
+<script type="module">
+  import { DEMO_PRODUCTS } from './js/firebase-config.js';
+
+  // ─── Nav ─────────────────────────────────
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 10));
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobile-nav');
+  hamburger.addEventListener('click', () => { hamburger.classList.toggle('open'); mobileNav.classList.toggle('open'); });
+
+  // ─── State ───────────────────────────────
+  function getProducts() {
+    const raw = localStorage.getItem('alankaram_products');
+    if (raw) return JSON.parse(raw);
+    localStorage.setItem('alankaram_products', JSON.stringify(DEMO_PRODUCTS));
+    return DEMO_PRODUCTS;
+  }
+
+  let allProducts = getProducts();
+  let activeFilter = 'all';
+  let searchQuery = '';
+
+  // ─── Cart ────────────────────────────────
+  function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('alankaram_cart') || '[]');
+    const total = cart.reduce((s, i) => s + i.qty, 0);
+    const badge = document.getElementById('cart-count');
+    badge.textContent = total;
+    badge.classList.toggle('hidden', total === 0);
+  }
+  updateCartCount();
+
+  function addToCart(p) {
+    const cart = JSON.parse(localStorage.getItem('alankaram_cart') || '[]');
+    const ex = cart.find(i => i.id === p.id);
+    if (ex) ex.qty++; else cart.push({ ...p, qty: 1 });
+    localStorage.setItem('alankaram_cart', JSON.stringify(cart));
+    updateCartCount();
+    showToast(`${p.name} added to cart!`);
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+
+  // ─── Render ──────────────────────────────
+  function render() {
+    const grid = document.getElementById('product-grid');
+    const noResults = document.getElementById('no-results');
+    let filtered = allProducts;
+    if (activeFilter !== 'all') filtered = filtered.filter(p => p.category === activeFilter);
+    if (searchQuery) filtered = filtered.filter(p => p.name.toLowerCase().includes(searchQuery) || p.category.toLowerCase().includes(searchQuery));
+
+    if (filtered.length === 0) {
+      grid.innerHTML = '';
+      noResults.style.display = 'block';
+      return;
+    }
+    noResults.style.display = 'none';
+    grid.innerHTML = '';
+
+    filtered.forEach(p => {
+      const price = typeof p.price === 'number' ? p.price : Number(p.price) || 0;
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.style.animation = 'fadeIn 0.4s ease both';
+      card.innerHTML = `
+        <div class="product-img-wrap">
+          <img src="${p.image}" alt="${p.name}" loading="lazy" />
+          <div class="product-actions-overlay">
+            <button class="overlay-btn add-cart-btn">Add to Cart</button>
+            <button class="overlay-btn view-btn">View Details</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">${p.category}</div>
+          <h3 class="product-name">${p.name}</h3>
+          <div class="product-price"><span class="currency">₹</span>${price.toLocaleString('en-IN')}</div>
+        </div>
+      `;
+      card.querySelector('.add-cart-btn').addEventListener('click', e => { e.stopPropagation(); addToCart(p); });
+      card.querySelector('.view-btn').addEventListener('click', () => window.location.href = `product-detail.html?id=${p.id}`);
+      card.addEventListener('click', () => window.location.href = `product-detail.html?id=${p.id}`);
+      grid.appendChild(card);
+    });
+  }
+
+  // ─── URL Params ──────────────────────────
+  const params = new URLSearchParams(window.location.search);
+  const catParam = params.get('cat');
+  if (catParam === 'necklaces' || catParam === 'earrings') {
+    activeFilter = catParam;
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.filter === catParam);
+    });
+    document.querySelector('h1').textContent = catParam.charAt(0).toUpperCase() + catParam.slice(1);
+  }
+
+  // ─── Filter buttons ──────────────────────
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeFilter = btn.dataset.filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    });
+  });
+
+  // ─── Search ──────────────────────────────
+  document.getElementById('search-input').addEventListener('input', e => {
+    searchQuery = e.target.value.toLowerCase().trim();
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Order confirmed! Thank you for shopping with Alankaram." />
+  <title>Order Confirmed – Alankaram</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<nav id="navbar" class="scrolled">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Alanka<span>ram</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Collections</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="cart.html" class="nav-icon-btn">
+        <i class="fa-solid fa-bag-shopping"></i>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<main class="confirm-page">
+  <div class="confirm-card" id="confirm-card">
+    <div class="confirm-icon">✦</div>
+    <h2>Order Placed!</h2>
+    <p style="color: var(--text-light); font-size: 1rem;">Thank you for shopping with Alankaram. Your order is confirmed and will be processed shortly.</p>
+
+    <div class="order-id-box">
+      Your Order ID
+      <strong id="order-id-display">—</strong>
+    </div>
+
+    <!-- Order details -->
+    <div id="order-details" style="text-align: left; margin-top: 24px; border-top: 1px solid var(--beige); padding-top: 20px;"></div>
+
+    <p style="margin-top: 28px; font-size: 0.85rem; color: var(--text-light); line-height: 1.8;">
+      We'll reach out to <strong id="customer-name">you</strong> on <strong id="customer-phone">your number</strong> to confirm delivery details. Estimated delivery: <strong>5–7 business days.</strong>
+    </p>
+
+    <!-- WhatsApp -->
+    <a href="#" id="wa-follow-up" target="_blank" class="whatsapp-btn" style="margin-top: 24px; justify-content: center; text-decoration: none;">
+      <i class="fa-brands fa-whatsapp" style="font-size: 1.1rem;"></i> Track via WhatsApp
+    </a>
+
+    <div style="display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; justify-content: center;">
+      <a href="products.html" class="btn btn-outline btn-sm">Continue Shopping</a>
+      <a href="index.html" class="btn btn-primary btn-sm">Back to Home</a>
+    </div>
+  </div>
+</main>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const orderId = params.get('id');
+
+  if (orderId) {
+    document.getElementById('order-id-display').textContent = orderId;
+
+    const orders = JSON.parse(localStorage.getItem('alankaram_orders') || '[]');
+    const order = orders.find(o => o.id === orderId);
+
+    if (order) {
+      document.getElementById('customer-name').textContent = order.customer.name;
+      document.getElementById('customer-phone').textContent = order.customer.phone;
+
+      // WA link
+      const msg = `Hi Alankaram! My order ID is ${orderId}. Please confirm my delivery.`;
+      document.getElementById('wa-follow-up').href = `https://wa.me/917676289419?text=${encodeURIComponent(msg)}`;
+
+      const details = document.getElementById('order-details');
+      details.innerHTML = `
+        <div style="font-size: 0.82rem; color: var(--text-light); margin-bottom: 12px; letter-spacing: 0.15em; text-transform: uppercase;">Order Summary</div>
+        ${order.items.map(i => `
+          <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--cream-dark); font-size: 0.9rem;">
+            <span>${i.name} × ${i.qty}</span>
+            <span>₹${(Number(i.price) * i.qty).toLocaleString('en-IN')}</span>
+          </div>
+        `).join('')}
+        <div style="display: flex; justify-content: space-between; padding: 12px 0 0; font-weight: 600; font-size: 1rem;">
+          <span>Total Paid</span>
+          <span style="color: var(--gold);">₹${order.total.toLocaleString('en-IN')}</span>
+        </div>
+        <div style="margin-top: 16px; font-size: 0.85rem; color: var(--text-light);">
+          <i class="fa-solid fa-location-dot" style="color:var(--gold); margin-right:6px;"></i>
+          ${order.customer.address}
+        </div>
+      `;
+    }
+  }
+</script>
+</body>
+</html>

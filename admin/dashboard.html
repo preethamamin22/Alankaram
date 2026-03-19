@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Dashboard – Alankaram</title>
+  <link rel="stylesheet" href="../css/admin.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<div class="admin-layout">
+  <!-- ─── Sidebar ──────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      Alanka<span>ram</span>
+      <small>Admin Panel</small>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <div class="sidebar-link active" data-section="dashboard">
+        <i class="fa-solid fa-chart-pie"></i> Dashboard
+      </div>
+      <div class="nav-section-label">Management</div>
+      <div class="sidebar-link" data-section="products">
+        <i class="fa-solid fa-gem"></i> Products
+      </div>
+      <div class="sidebar-link" data-section="orders">
+        <i class="fa-solid fa-boxes-stacked"></i> Orders
+      </div>
+      <div class="nav-section-label">Store</div>
+      <div class="sidebar-link" onclick="window.open('../index.html','_blank')">
+        <i class="fa-solid fa-store"></i> View Store
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div id="admin-user-email" style="font-size: 0.75rem; opacity: 0.5; margin-bottom: 6px;"></div>
+      <button class="logout-btn" id="logout-btn">
+        <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- ─── Main ─────────────────────────────────────────────── -->
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div style="display:flex; align-items:center; gap: 16px;">
+        <button class="hamburger-admin" id="hamburger-admin">
+          <span></span><span></span><span></span>
+        </button>
+        <h1 class="topbar-title" id="page-title">Dashboard</h1>
+      </div>
+      <div class="topbar-actions">
+        <a href="../index.html" target="_blank" style="font-size: 0.78rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.1em;">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Store
+        </a>
+        <div class="admin-avatar">A</div>
+      </div>
+    </header>
+
+    <!-- ─────────────────── DASHBOARD SECTION ─────────────────── -->
+    <section class="admin-section active" id="section-dashboard">
+      <div class="section-content">
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-info">
+              <div class="stat-val" id="stat-products">0</div>
+              <div class="stat-label">Total Products</div>
+            </div>
+            <div class="stat-icon gold"><i class="fa-solid fa-gem"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info">
+              <div class="stat-val" id="stat-orders">0</div>
+              <div class="stat-label">Total Orders</div>
+            </div>
+            <div class="stat-icon green"><i class="fa-solid fa-bag-shopping"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info">
+              <div class="stat-val" id="stat-pending">0</div>
+              <div class="stat-label">Pending Orders</div>
+            </div>
+            <div class="stat-icon orange"><i class="fa-solid fa-clock"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info">
+              <div class="stat-val" id="stat-revenue">₹0</div>
+              <div class="stat-label">Total Revenue</div>
+            </div>
+            <div class="stat-icon blue"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+          </div>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="table-card">
+          <div class="table-header">
+            <h3>Recent Orders</h3>
+            <button class="abtn abtn-outline" onclick="switchSection('orders')">View All <i class="fa-solid fa-arrow-right" style="font-size:0.7rem;"></i></button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Total</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="recent-orders-body">
+                <tr><td colspan="5" style="text-align:center; padding: 32px; color: var(--text-light);">No orders yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────── PRODUCTS SECTION ──────────────────── -->
+    <section class="admin-section" id="section-products">
+      <div class="section-content">
+        <div class="table-card">
+          <div class="table-header">
+            <h3>Product Management</h3>
+            <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+              <div class="table-search">
+                <input type="text" id="product-search" placeholder="Search products…" />
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </div>
+              <button class="abtn abtn-primary" id="add-product-btn">
+                <i class="fa-solid fa-plus"></i> Add Product
+              </button>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Featured</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="products-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────── ORDERS SECTION ────────────────────── -->
+    <section class="admin-section" id="section-orders">
+      <div class="section-content">
+        <div class="table-card">
+          <div class="table-header">
+            <h3>Order Management</h3>
+            <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+              <select id="order-filter" class="status-select">
+                <option value="all">All Orders</option>
+                <option value="Pending">Pending</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+              <div class="table-search">
+                <input type="text" id="order-search" placeholder="Search orders…" />
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </div>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ─── Product Modal ───────────────────────────────────────────── -->
+<div class="modal-overlay" id="product-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="product-modal-title">Add Product</h3>
+      <button class="modal-close" id="product-modal-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="product-form" autocomplete="off">
+        <div class="aform-row">
+          <div class="aform-field">
+            <label>Product Name *</label>
+            <input type="text" id="pf-name" placeholder="Royal Kundan Necklace" required />
+          </div>
+          <div class="aform-field">
+            <label>Category *</label>
+            <select id="pf-category" required>
+              <option value="">Select Category</option>
+              <option value="necklaces">Necklaces</option>
+              <option value="earrings">Earrings</option>
+            </select>
+          </div>
+        </div>
+        <div class="aform-row">
+          <div class="aform-field">
+            <label>Price (₹) *</label>
+            <input type="number" id="pf-price" placeholder="4999" min="0" required />
+          </div>
+          <div class="aform-field">
+            <label>Featured</label>
+            <select id="pf-featured">
+              <option value="false">No</option>
+              <option value="true">Yes – show on homepage</option>
+            </select>
+          </div>
+        </div>
+        <div class="aform-field">
+          <label>Description *</label>
+          <textarea id="pf-desc" placeholder="Describe the product, materials, craftsmanship…" required></textarea>
+        </div>
+        <div class="aform-field">
+          <label>Product Image</label>
+          <div class="img-upload-area" id="img-upload-area">
+            <input type="file" id="pf-image" accept="image/*" />
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <div style="font-size:0.85rem; color:var(--text-light);">Click or drag & drop an image</div>
+            <div style="font-size:0.72rem; color:var(--text-light); margin-top:4px;">PNG, JPG, WebP up to 5MB</div>
+            <img class="img-preview" id="img-preview-el" src="" alt="Preview" />
+          </div>
+          <input type="hidden" id="pf-image-url" />
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="abtn abtn-outline" id="product-modal-cancel">Cancel</button>
+      <button class="abtn abtn-primary" id="product-save-btn"><i class="fa-solid fa-floppy-disk"></i> Save Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Order Detail Modal ──────────────────────────────────────── -->
+<div class="modal-overlay" id="order-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Order Details</h3>
+      <button class="modal-close" id="order-modal-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" id="order-modal-body"></div>
+    <div class="modal-footer">
+      <button class="abtn abtn-outline" id="order-modal-cancel">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Confirm Delete ──────────────────────────────────────────── -->
+<div class="confirm-dialog" id="confirm-dialog">
+  <div class="confirm-box">
+    <i class="fa-solid fa-triangle-exclamation" style="font-size:2rem; color: var(--danger); margin-bottom: 14px;"></i>
+    <h4>Delete Product?</h4>
+    <p>This action cannot be undone. The product will be permanently removed.</p>
+    <div class="confirm-box-btns">
+      <button class="abtn abtn-outline" id="confirm-cancel">Cancel</button>
+      <button class="abtn abtn-danger" id="confirm-delete"><i class="fa-solid fa-trash"></i> Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Toast ──────────────────────────────────────────────────── -->
+<div class="admin-toast" id="admin-toast">
+  <i class="fa-solid fa-circle-check at-icon"></i>
+  <span id="admin-toast-msg">Saved!</span>
+</div>
+
+<script type="module">
+  import { DEMO_PRODUCTS } from '../js/firebase-config.js';
+
+  // ─── Auth guard ──────────────────────────────
+  if (!sessionStorage.getItem('alankaram_admin')) window.location.href = 'index.html';
+  document.getElementById('admin-user-email').textContent = sessionStorage.getItem('alankaram_admin');
+
+  document.getElementById('logout-btn').addEventListener('click', () => {
+    sessionStorage.removeItem('alankaram_admin');
+    window.location.href = 'index.html';
+  });
+
+  // ─── Mobile sidebar ──────────────────────────
+  const sidebar = document.getElementById('sidebar');
+  document.getElementById('hamburger-admin').addEventListener('click', () => sidebar.classList.toggle('open'));
+
+  // ─── Toast ───────────────────────────────────
+  function showToast(msg, type = 'success') {
+    const el = document.getElementById('admin-toast');
+    const icon = el.querySelector('.at-icon');
+    document.getElementById('admin-toast-msg').textContent = msg;
+    el.className = `admin-toast ${type}`;
+    icon.className = `fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation'} at-icon`;
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 3200);
+  }
+
+  // ─── Section switching ───────────────────────
+  const sections = ['dashboard', 'products', 'orders'];
+  const titles = { dashboard: 'Dashboard', products: 'Products', orders: 'Orders' };
+
+  function switchSection(name) {
+    sections.forEach(s => {
+      document.getElementById(`section-${s}`).classList.toggle('active', s === name);
+      document.querySelector(`[data-section="${s}"]`)?.classList.toggle('active', s === name);
+    });
+    document.getElementById('page-title').textContent = titles[name] || name;
+    if (name === 'dashboard') loadDashboard();
+    if (name === 'products') renderProducts();
+    if (name === 'orders') renderOrders();
+    sidebar.classList.remove('open');
+  }
+  window.switchSection = switchSection;
+
+  document.querySelectorAll('[data-section]').forEach(el => {
+    el.addEventListener('click', () => switchSection(el.dataset.section));
+  });
+
+  // ─── Data helpers ────────────────────────────
+  function getProducts() {
+    const raw = localStorage.getItem('alankaram_products');
+    if (raw) return JSON.parse(raw);
+    localStorage.setItem('alankaram_products', JSON.stringify(DEMO_PRODUCTS));
+    return DEMO_PRODUCTS;
+  }
+  function saveProducts(p) { localStorage.setItem('alankaram_products', JSON.stringify(p)); }
+  function getOrders() { return JSON.parse(localStorage.getItem('alankaram_orders') || '[]'); }
+  function saveOrders(o) { localStorage.setItem('alankaram_orders', JSON.stringify(o)); }
+
+  // ─── Dashboard ───────────────────────────────
+  function loadDashboard() {
+    const products = getProducts();
+    const orders = getOrders();
+    const pending = orders.filter(o => o.status === 'Pending').length;
+    const revenue = orders.reduce((s, o) => s + (o.total || 0), 0);
+
+    document.getElementById('stat-products').textContent = products.length;
+    document.getElementById('stat-orders').textContent = orders.length;
+    document.getElementById('stat-pending').textContent = pending;
+    document.getElementById('stat-revenue').textContent = `₹${revenue.toLocaleString('en-IN')}`;
+
+    const tbody = document.getElementById('recent-orders-body');
+    const recent = orders.slice(0, 5);
+    if (recent.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:32px;color:var(--text-light);">No orders yet.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = recent.map(o => `
+      <tr>
+        <td><span style="font-size:0.78rem;font-weight:500;color:var(--gold)">${o.id}</span></td>
+        <td>${o.customer?.name || '—'}</td>
+        <td>₹${(o.total || 0).toLocaleString('en-IN')}</td>
+        <td>${new Date(o.createdAt).toLocaleDateString('en-IN')}</td>
+        <td><span class="badge ${o.status === 'Completed' ? 'badge-green' : o.status === 'Cancelled' ? 'badge-red' : 'badge-orange'}">${o.status}</span></td>
+      </tr>
+    `).join('');
+  }
+
+  // ─── Products ────────────────────────────────
+  let editingProductId = null;
+  let imageDataURL = null;
+
+  function renderProducts(search = '') {
+    let products = getProducts();
+    if (search) products = products.filter(p => p.name.toLowerCase().includes(search) || p.category.toLowerCase().includes(search));
+    const tbody = document.getElementById('products-tbody');
+    if (products.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-light);">No products found.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = products.map(p => {
+      const price = typeof p.price === 'number' ? p.price : Number(p.price) || 0;
+      return `
+        <tr data-id="${p.id}">
+          <td><img class="td-img" src="${p.image}" alt="${p.name}" onerror="this.src='../images/necklace_1.png'" /></td>
+          <td style="font-weight:500; max-width:200px;">${p.name}</td>
+          <td><span class="badge ${p.category === 'necklaces' ? 'badge-gold' : 'badge-blue'}">${p.category}</span></td>
+          <td>₹${price.toLocaleString('en-IN')}</td>
+          <td><span class="badge ${p.featured ? 'badge-green' : ''}" style="${!p.featured ? 'background:var(--bg);color:var(--text-light)' : ''}">${p.featured ? '★ Yes' : 'No'}</span></td>
+          <td>
+            <div class="action-btns">
+              <button class="action-btn btn-edit" title="Edit" onclick="openEditProduct('${p.id}')"><i class="fa-solid fa-pen"></i></button>
+              <button class="action-btn btn-del" title="Delete" onclick="confirmDeleteProduct('${p.id}')"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  document.getElementById('product-search').addEventListener('input', e => renderProducts(e.target.value.toLowerCase()));
+
+  // Product modal
+  const productModal = document.getElementById('product-modal');
+  function openProductModal(title = 'Add Product') {
+    document.getElementById('product-modal-title').textContent = title;
+    productModal.classList.add('open');
+  }
+  function closeProductModal() {
+    productModal.classList.remove('open');
+    document.getElementById('product-form').reset();
+    document.getElementById('pf-image-url').value = '';
+    imageDataURL = null;
+    document.getElementById('img-preview-el').style.display = 'none';
+    document.getElementById('img-preview-el').src = '';
+    editingProductId = null;
+  }
+  document.getElementById('product-modal-close').addEventListener('click', closeProductModal);
+  document.getElementById('product-modal-cancel').addEventListener('click', closeProductModal);
+  productModal.addEventListener('click', e => { if (e.target === productModal) closeProductModal(); });
+
+  document.getElementById('add-product-btn').addEventListener('click', () => {
+    editingProductId = null;
+    openProductModal('Add New Product');
+  });
+
+  window.openEditProduct = function(id) {
+    const p = getProducts().find(p => p.id === id);
+    if (!p) return;
+    editingProductId = id;
+    document.getElementById('pf-name').value = p.name;
+    document.getElementById('pf-category').value = p.category;
+    document.getElementById('pf-price').value = p.price;
+    document.getElementById('pf-featured').value = String(p.featured);
+    document.getElementById('pf-desc').value = p.description;
+    document.getElementById('pf-image-url').value = p.image;
+    if (p.image) {
+      const prev = document.getElementById('img-preview-el');
+      prev.src = p.image; prev.style.display = 'block';
+    }
+    openProductModal('Edit Product');
+  };
+
+  // Image upload preview
+  document.getElementById('pf-image').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      imageDataURL = ev.target.result;
+      const prev = document.getElementById('img-preview-el');
+      prev.src = imageDataURL; prev.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Drag & drop
+  const uploadArea = document.getElementById('img-upload-area');
+  uploadArea.addEventListener('dragover', e => { e.preventDefault(); uploadArea.classList.add('dragover'); });
+  uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+  uploadArea.addEventListener('drop', e => {
+    e.preventDefault(); uploadArea.classList.remove('dragover');
+    const file = e.dataTransfer.files[0];
+    if (!file || !file.type.startsWith('image/')) return;
+    const dt = new DataTransfer();
+    dt.items.add(file);
+    document.getElementById('pf-image').files = dt.files;
+    document.getElementById('pf-image').dispatchEvent(new Event('change'));
+  });
+
+  // Save product
+  document.getElementById('product-save-btn').addEventListener('click', () => {
+    const name = document.getElementById('pf-name').value.trim();
+    const category = document.getElementById('pf-category').value;
+    const price = Number(document.getElementById('pf-price').value);
+    const featured = document.getElementById('pf-featured').value === 'true';
+    const description = document.getElementById('pf-desc').value.trim();
+    const existingUrl = document.getElementById('pf-image-url').value;
+
+    if (!name || !category || !price || !description) {
+      showToast('Please fill in all required fields.', 'error');
+      return;
+    }
+
+    const imageUrl = imageDataURL || existingUrl || '../images/necklace_1.png';
+    const products = getProducts();
+
+    if (editingProductId) {
+      const idx = products.findIndex(p => p.id === editingProductId);
+      if (idx !== -1) { products[idx] = { ...products[idx], name, category, price, featured, description, image: imageUrl }; }
+      showToast('Product updated successfully!');
+    } else {
+      const newProduct = {
+        id: 'p' + Date.now(),
+        name, category, price, featured, description,
+        image: imageUrl
+      };
+      products.unshift(newProduct);
+      showToast('Product added successfully!');
+    }
+    saveProducts(products);
+    closeProductModal();
+    renderProducts();
+    loadDashboard();
+  });
+
+  // Delete product
+  let deleteTargetId = null;
+  window.confirmDeleteProduct = function(id) {
+    deleteTargetId = id;
+    document.getElementById('confirm-dialog').classList.add('open');
+  };
+  document.getElementById('confirm-cancel').addEventListener('click', () => {
+    document.getElementById('confirm-dialog').classList.remove('open');
+    deleteTargetId = null;
+  });
+  document.getElementById('confirm-delete').addEventListener('click', () => {
+    if (!deleteTargetId) return;
+    const products = getProducts().filter(p => p.id !== deleteTargetId);
+    saveProducts(products);
+    document.getElementById('confirm-dialog').classList.remove('open');
+    deleteTargetId = null;
+    renderProducts();
+    loadDashboard();
+    showToast('Product deleted.', 'error');
+  });
+
+  // ─── Orders ──────────────────────────────────
+  function renderOrders(search = '', statusFilter = 'all') {
+    let orders = getOrders();
+    if (statusFilter !== 'all') orders = orders.filter(o => o.status === statusFilter);
+    if (search) {
+      orders = orders.filter(o => 
+        o.id.toLowerCase().includes(search) ||
+        o.customer?.name?.toLowerCase().includes(search) ||
+        o.customer?.phone?.includes(search)
+      );
+    }
+    const tbody = document.getElementById('orders-tbody');
+    if (orders.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:40px;color:var(--text-light);">No orders found.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = orders.map(o => `
+      <tr>
+        <td><span style="font-size:0.78rem;font-weight:500;color:var(--gold)">${o.id}</span></td>
+        <td>
+          <div style="font-weight:500;">${o.customer?.name || '—'}</div>
+          <div style="font-size:0.75rem;color:var(--text-light);">${o.customer?.phone || ''}</div>
+        </td>
+        <td style="font-size:0.85rem;">${o.items?.length || 0} item(s)</td>
+        <td style="font-weight:500;">₹${(o.total || 0).toLocaleString('en-IN')}</td>
+        <td style="font-size:0.82rem;color:var(--text-light);">${new Date(o.createdAt).toLocaleDateString('en-IN')}</td>
+        <td>
+          <select class="status-select" onchange="updateOrderStatus('${o.id}', this.value)"
+            style="border-color:${o.status === 'Completed' ? 'var(--success)' : o.status === 'Cancelled' ? 'var(--danger)' : 'var(--warning)'};">
+            <option ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
+            <option ${o.status === 'Completed' ? 'selected' : ''}>Completed</option>
+            <option ${o.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+          </select>
+        </td>
+        <td>
+          <div class="action-btns">
+            <button class="action-btn btn-view" title="View Details" onclick="viewOrder('${o.id}')"><i class="fa-solid fa-eye"></i></button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  window.updateOrderStatus = function(id, status) {
+    const orders = getOrders();
+    const idx = orders.findIndex(o => o.id === id);
+    if (idx !== -1) { orders[idx].status = status; saveOrders(orders); }
+    showToast(`Order marked as ${status}.`);
+    loadDashboard();
+  };
+
+  document.getElementById('order-search').addEventListener('input', e => {
+    renderOrders(e.target.value.toLowerCase(), document.getElementById('order-filter').value);
+  });
+  document.getElementById('order-filter').addEventListener('change', e => {
+    renderOrders(document.getElementById('order-search').value.toLowerCase(), e.target.value);
+  });
+
+  // View order modal
+  const orderModal = document.getElementById('order-modal');
+  window.viewOrder = function(id) {
+    const order = getOrders().find(o => o.id === id);
+    if (!order) return;
+    document.getElementById('order-modal-body').innerHTML = `
+      <div style="display:flex;gap:16px;margin-bottom:20px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:180px;">
+          <div style="font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-light);margin-bottom:4px;">Order ID</div>
+          <div style="font-weight:600;color:var(--gold)">${order.id}</div>
+        </div>
+        <div style="flex:1;min-width:180px;">
+          <div style="font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-light);margin-bottom:4px;">Date</div>
+          <div>${new Date(order.createdAt).toLocaleString('en-IN')}</div>
+        </div>
+        <div style="flex:1;min-width:180px;">
+          <div style="font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-light);margin-bottom:4px;">Status</div>
+          <span class="badge ${order.status === 'Completed' ? 'badge-green' : order.status === 'Cancelled' ? 'badge-red' : 'badge-orange'}">${order.status}</span>
+        </div>
+      </div>
+
+      <div style="background:var(--bg);border-radius:8px;padding:16px;margin-bottom:20px;">
+        <div style="font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-light);margin-bottom:10px;">Customer Details</div>
+        <div style="font-weight:500;font-size:1rem;">${order.customer?.name}</div>
+        <div style="color:var(--text-light);margin-top:4px;"><i class="fa-solid fa-phone" style="margin-right:6px;color:var(--gold)"></i>${order.customer?.phone}</div>
+        <div style="color:var(--text-light);margin-top:4px;"><i class="fa-solid fa-location-dot" style="margin-right:6px;color:var(--gold)"></i>${order.customer?.address}</div>
+        ${order.notes ? `<div style="color:var(--text-light);margin-top:6px;font-style:italic;">"${order.notes}"</div>` : ''}
+      </div>
+
+      <div style="font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-light);margin-bottom:10px;">Order Items</div>
+      <div class="order-items-list">
+        ${(order.items || []).map(i => `
+          <div class="order-item-row">
+            <img src="${i.image}" alt="${i.name}" onerror="this.src='../images/necklace_1.png'" />
+            <div class="order-item-info">
+              <div class="name">${i.name}</div>
+              <div class="meta">${i.category} · Qty: ${i.qty}</div>
+            </div>
+            <div style="font-weight:500;">₹${(Number(i.price) * i.qty).toLocaleString('en-IN')}</div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div style="border-top:1px solid var(--border);margin-top:16px;padding-top:16px;display:flex;justify-content:space-between;font-weight:600;font-size:1rem;">
+        <span>Total</span>
+        <span style="color:var(--gold);">₹${(order.total || 0).toLocaleString('en-IN')}</span>
+      </div>
+
+      <a href="https://wa.me/${(order.customer?.phone || '917676289419').replace(/[^0-9]/g,'')}?text=${encodeURIComponent(`Hi ${order.customer?.name}! Your Alankaram order ${order.id} is being processed.`)}" 
+         target="_blank" 
+         style="display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:10px 18px;background:#25D366;color:white;border-radius:6px;font-size:0.82rem;font-weight:500;">
+        <i class="fa-brands fa-whatsapp" style="font-size:1rem;"></i> Contact Customer via WhatsApp
+      </a>
+    `;
+    orderModal.classList.add('open');
+  };
+  document.getElementById('order-modal-close').addEventListener('click', () => orderModal.classList.remove('open'));
+  document.getElementById('order-modal-cancel').addEventListener('click', () => orderModal.classList.remove('open'));
+  orderModal.addEventListener('click', e => { if (e.target === orderModal) orderModal.classList.remove('open'); });
+
+  // ─── Initial load ────────────────────────────
+  loadDashboard();
+</script>
+</body>
+</html>
